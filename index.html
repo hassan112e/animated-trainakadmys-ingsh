@@ -1,0 +1,1902 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مركز تويك لتطوير اللغات | TOEIC Institute — ميسان</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════
+   TOEIC INSTITUTE — Design Tokens
+   Open Design: duolingo-inspired tactile + RTL craft
+   ═══════════════════════════════════════════ */
+:root {
+  /* Brand Colors */
+  --navy:       #1B3A8C;
+  --navy-deep:  #132C6E;
+  --navy-light: #E8EEFF;
+  --teal:       #0EA5B8;
+  --teal-deep:  #0B8A9A;
+  --teal-light: #E0F7FA;
+  --gold:       #F5A623;
+  --gold-deep:  #D4891A;
+  --gold-light: #FEF3C7;
+  --green:      #1D9E75;
+  --green-deep: #167A5B;
+  --green-light:#E1F5EE;
+  --red:        #E53E3E;
+  --red-light:  #FFF5F5;
+
+  /* Surfaces */
+  --bg:         #F8FAFC;
+  --bg2:        #FFFFFF;
+  --bg3:        #F1F5F9;
+
+  /* Text */
+  --ink:        #0F172A;
+  --ink2:       #334155;
+  --ink3:       #64748B;
+  --ink4:       #94A3B8;
+
+  /* Borders */
+  --border:     #E2E8F0;
+  --border2:    #CBD5E1;
+
+  /* Radius */
+  --r:   14px;
+  --r2:  10px;
+  --r3:  9999px;
+
+  /* Shadows — tactile (Duolingo-inspired) */
+  --shadow-sm:  0 1px 3px rgba(0,0,0,.08);
+  --shadow-md:  0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:  0 8px 32px rgba(0,0,0,.12);
+
+  /* Typography */
+  --font: 'Cairo', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+img { max-width: 100%; display: block; }
+a { text-decoration: none; color: inherit; }
+
+/* ── Layout ── */
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+section { padding: 80px 0; }
+
+/* ── Typography scale ── */
+.display { font-size: clamp(32px, 5vw, 56px); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+.h1      { font-size: clamp(26px, 4vw, 40px); font-weight: 800; line-height: 1.2; }
+.h2      { font-size: clamp(20px, 3vw, 30px); font-weight: 800; line-height: 1.25; }
+.h3      { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.body-lg { font-size: 17px; font-weight: 400; line-height: 1.7; }
+.body    { font-size: 15px; line-height: 1.6; }
+.caption { font-size: 13px; font-weight: 600; line-height: 1.4; }
+
+/* ── Buttons — tactile press style ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 14px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  position: relative;
+  top: 0;
+  text-align: center;
+  justify-content: center;
+}
+.btn:active { transform: translateY(3px); }
+
+.btn-primary {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--teal-deep);
+}
+.btn-primary:hover { background: #0FC1D7; }
+.btn-primary:active { box-shadow: 0 1px 0 var(--teal-deep); }
+
+.btn-navy {
+  background: var(--navy);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--navy-deep);
+}
+.btn-navy:hover { background: #2247B0; }
+.btn-navy:active { box-shadow: 0 1px 0 var(--navy-deep); }
+
+.btn-gold {
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--gold-deep);
+}
+.btn-gold:hover { background: #F7B340; }
+.btn-gold:active { box-shadow: 0 1px 0 var(--gold-deep); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid var(--border2);
+  box-shadow: 0 4px 0 var(--border2);
+}
+.btn-outline:hover { border-color: var(--navy); color: var(--navy); }
+.btn-outline:active { box-shadow: 0 1px 0 var(--border2); }
+
+.btn-lg { padding: 18px 36px; font-size: 18px; border-radius: 16px; }
+.btn-sm { padding: 10px 20px; font-size: 14px; border-radius: 10px; }
+
+/* ── Cards ── */
+.card {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r);
+  padding: 24px;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+
+/* ── Section labels ── */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--navy-light);
+  color: var(--navy);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 14px;
+  border-radius: var(--r3);
+  margin-bottom: 16px;
+  letter-spacing: 0.03em;
+}
+
+/* ── Chips ── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: var(--r3);
+  font-size: 12px;
+  font-weight: 700;
+}
+.chip-green  { background: var(--green-light); color: var(--green-deep); }
+.chip-teal   { background: var(--teal-light);  color: var(--teal-deep); }
+.chip-navy   { background: var(--navy-light);  color: var(--navy); }
+.chip-gold   { background: var(--gold-light);  color: var(--gold-deep); }
+
+/* ═══════════════════════════════════════════
+   NAVBAR
+   ═══════════════════════════════════════════ */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--border);
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 24px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 18px;
+  color: var(--navy);
+  flex-shrink: 0;
+}
+.logo-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, var(--navy), var(--teal));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 900;
+}
+.nav-links {
+  display: flex;
+  gap: 4px;
+  list-style: none;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink2);
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 150ms, color 150ms;
+}
+.nav-links a:hover { background: var(--bg3); color: var(--navy); }
+.nav-cta { display: flex; align-items: center; gap: 10px; }
+.hamburger { display: none; cursor: pointer; background: none; border: none; padding: 8px; }
+
+/* ═══════════════════════════════════════════
+   HERO
+   ═══════════════════════════════════════════ */
+.hero {
+  background: linear-gradient(140deg, var(--navy) 0%, #1a4fa8 45%, var(--teal) 100%);
+  padding: 100px 0 80px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+}
+.hero-text { color: #fff; }
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: rgba(255,255,255,0.95);
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: var(--r3);
+  margin-bottom: 20px;
+  letter-spacing: 0.04em;
+}
+.hero-title {
+  font-size: clamp(34px, 5.5vw, 60px);
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero-title em {
+  font-style: normal;
+  color: var(--gold);
+}
+.hero-sub {
+  font-size: clamp(15px, 2vw, 18px);
+  color: rgba(255,255,255,0.82);
+  margin-bottom: 36px;
+  max-width: 480px;
+  line-height: 1.6;
+}
+.hero-btns {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+.hero-stats {
+  display: flex;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+.hero-stat strong {
+  display: block;
+  font-size: 28px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+}
+.hero-stat span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.7);
+  font-weight: 600;
+}
+
+/* Hero card */
+.hero-card {
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 28px;
+  backdrop-filter: blur(8px);
+  color: #fff;
+}
+.hero-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: rgba(255,255,255,0.9);
+}
+.course-mini {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  transition: background 150ms;
+  cursor: default;
+}
+.course-mini:hover { background: rgba(255,255,255,0.18); }
+.course-mini-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.course-mini-title { font-size: 14px; font-weight: 700; }
+.course-mini-sub   { font-size: 12px; color: rgba(255,255,255,0.65); }
+
+/* ═══════════════════════════════════════════
+   TRUST BAR
+   ═══════════════════════════════════════════ */
+.trust-bar {
+  background: var(--bg2);
+  border-bottom: 1.5px solid var(--border);
+  padding: 14px 0;
+}
+.trust-items {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 24px;
+  flex-wrap: wrap;
+}
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink2);
+  white-space: nowrap;
+}
+.trust-item svg { color: var(--teal); flex-shrink: 0; width:15px; height:15px; }
+
+/* ═══════════════════════════════════════════
+   HOW IT WORKS — 3 Steps
+   ═══════════════════════════════════════════ */
+.steps-section { background: var(--bg2); }
+.steps-header { text-align: center; margin-bottom: 56px; }
+.steps-header p { color: var(--ink3); margin-top: 12px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.step-card {
+  text-align: center;
+  padding: 36px 24px;
+  position: relative;
+}
+.step-num {
+  width: 52px; height: 52px;
+  background: var(--navy);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 22px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 4px 0 var(--navy-deep);
+  position: relative;
+  z-index: 1;
+}
+.step-connector {
+  position: absolute;
+  top: 26px + 36px;
+  right: -16px;
+  width: 32px;
+  height: 2px;
+  background: var(--border2);
+  z-index: 0;
+}
+[dir="rtl"] .step-connector { right: auto; left: -16px; }
+.step-card:last-child .step-connector { display: none; }
+.step-icon-wrap {
+  width: 72px; height: 72px;
+  background: var(--navy-light);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  color: var(--navy);
+}
+.step-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 8px; }
+.step-card p  { font-size: 14px; color: var(--ink3); line-height: 1.6; }
+
+/* ═══════════════════════════════════════════
+   COURSES
+   ═══════════════════════════════════════════ */
+.courses-section { background: var(--bg); }
+.courses-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+}
+.course-card {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.course-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.course-card-top {
+  padding: 28px 24px 20px;
+}
+.course-icon-big {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+.course-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+.course-card .desc { font-size: 13px; color: var(--ink3); line-height: 1.6; margin-bottom: 12px; }
+.course-card .levels {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.course-card-footer {
+  border-top: 1.5px solid var(--border);
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.course-price { font-size: 15px; font-weight: 800; color: var(--navy); }
+.course-price span { font-size: 12px; color: var(--ink3); font-weight: 400; }
+
+/* Featured course (spans 2 columns) */
+.course-card.featured {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 1fr 200px;
+}
+.course-card.featured .course-card-top { display: flex; flex-direction: column; justify-content: space-between; }
+.course-card.featured .course-card-footer { border-top: none; border-right: 1.5px solid var(--border); flex-direction: column; align-items: flex-start; gap: 12px; }
+[dir="rtl"] .course-card.featured .course-card-footer { border-right: none; border-left: 1.5px solid var(--border); }
+
+/* ═══════════════════════════════════════════
+   PLACEMENT TEST
+   ═══════════════════════════════════════════ */
+.test-section {
+  background: linear-gradient(135deg, var(--navy-light) 0%, var(--teal-light) 100%);
+}
+.test-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.test-header { text-align: center; margin-bottom: 40px; }
+.test-header h2 { color: var(--navy); margin-bottom: 10px; }
+.test-header p  { color: var(--ink3); }
+
+.test-card {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+/* Progress */
+.test-progress {
+  padding: 20px 28px 0;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.progress-meta span { font-size: 13px; font-weight: 700; color: var(--ink3); }
+.progress-bar-track {
+  height: 12px;
+  background: var(--bg3);
+  border-radius: var(--r3);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--navy), var(--teal));
+  border-radius: var(--r3);
+  transition: width 320ms cubic-bezier(0.34,1.56,0.64,1);
+}
+[dir="rtl"] .progress-bar-fill { float: right; }
+
+/* Question */
+.test-body { padding: 28px; }
+.test-section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--r3);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.test-section-label.beginner     { background: var(--green-light); color: var(--green-deep); }
+.test-section-label.intermediate { background: var(--teal-light);  color: var(--teal-deep); }
+.test-section-label.advanced     { background: var(--navy-light);  color: var(--navy); }
+
+.question-text {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.options { display: flex; flex-direction: column; gap: 10px; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--bg2);
+  transition: border-color 150ms, background 150ms, transform 80ms;
+  text-align: start;
+  width: 100%;
+}
+.option:hover { border-color: var(--teal); background: var(--teal-light); }
+.option.selected { border-color: var(--navy); background: var(--navy-light); color: var(--navy); }
+.option.correct  { border-color: var(--green); background: var(--green-light); color: var(--green-deep); }
+.option.wrong    { border-color: var(--red); background: var(--red-light); color: var(--red); }
+.option-letter {
+  width: 28px; height: 28px;
+  background: var(--border);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  flex-shrink: 0;
+  transition: background 150ms, color 150ms;
+}
+.option:hover .option-letter { background: var(--teal); color: #fff; }
+.option.selected .option-letter { background: var(--navy); color: #fff; }
+
+/* Navigation */
+.test-footer {
+  padding: 20px 28px;
+  border-top: 1.5px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.test-counter { font-size: 13px; font-weight: 700; color: var(--ink3); }
+
+/* Results */
+.test-result { padding: 40px 28px; text-align: center; display: none; }
+.result-badge {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 36px;
+  font-weight: 900;
+}
+.result-badge.beginner     { background: var(--green-light); color: var(--green-deep); }
+.result-badge.intermediate { background: var(--teal-light);  color: var(--teal-deep); }
+.result-badge.advanced     { background: var(--navy-light);  color: var(--navy); }
+.result-title  { font-size: 26px; font-weight: 900; margin-bottom: 6px; }
+.result-sub    { font-size: 15px; color: var(--ink3); margin-bottom: 28px; }
+.result-course {
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  text-align: start;
+}
+.result-course h4 { font-size: 14px; font-weight: 700; color: var(--ink3); margin-bottom: 4px; }
+.result-course p  { font-size: 17px; font-weight: 800; color: var(--navy); }
+.result-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* ═══════════════════════════════════════════
+   PRICING
+   ═══════════════════════════════════════════ */
+.pricing-section { background: var(--bg2); }
+.pricing-header { text-align: center; margin-bottom: 48px; }
+.pricing-header p { color: var(--ink3); margin-top: 12px; max-width: 440px; margin-left: auto; margin-right: auto; }
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.price-card {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 180ms, box-shadow 180ms;
+}
+.price-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-md); }
+.price-card.popular {
+  border-color: var(--navy);
+  border-width: 2.5px;
+  transform: scale(1.03);
+  box-shadow: var(--shadow-lg);
+}
+.price-card.popular:hover { transform: scale(1.03) translateY(-4px); }
+.price-card-head { padding: 24px 24px 0; }
+.popular-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: var(--r3);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+.plan-name { font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+.plan-name-en { font-size: 12px; font-weight: 600; color: var(--ink3); margin-bottom: 20px; }
+.plan-price {
+  margin-bottom: 20px;
+}
+.plan-amount {
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--navy);
+  line-height: 1;
+}
+.plan-currency {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink3);
+  margin-inline-end: 4px;
+}
+.plan-period {
+  font-size: 13px;
+  color: var(--ink3);
+  margin-top: 4px;
+  font-weight: 600;
+}
+.plan-divider { border: none; border-top: 1.5px solid var(--border); margin: 0 24px 20px; }
+.plan-features { padding: 0 24px 20px; list-style: none; }
+.plan-features li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--ink2);
+  font-weight: 600;
+}
+.plan-features li svg { flex-shrink: 0; margin-top: 3px; color: var(--teal); }
+.plan-features li.no  { color: var(--ink4); text-decoration: line-through; }
+.plan-features li.no svg { color: var(--ink4); }
+.price-card-foot { padding: 0 24px 24px; }
+
+/* ═══════════════════════════════════════════
+   TESTIMONIALS
+   ═══════════════════════════════════════════ */
+.testi-section { background: var(--bg); }
+.testi-header  { text-align: center; margin-bottom: 48px; }
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.testi-card {
+  background: var(--bg2);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  padding: 28px;
+  transition: transform 180ms, box-shadow 180ms;
+}
+.testi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.testi-stars {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 14px;
+}
+.testi-star { color: var(--gold); font-size: 16px; }
+.testi-text {
+  font-size: 15px;
+  color: var(--ink2);
+  line-height: 1.7;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.testi-name  { font-size: 14px; font-weight: 700; }
+.testi-role  { font-size: 12px; color: var(--ink3); font-weight: 600; }
+
+/* ═══════════════════════════════════════════
+   CTA BAND
+   ═══════════════════════════════════════════ */
+.cta-band {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+  padding: 80px 0;
+  text-align: center;
+  color: #fff;
+}
+.cta-band h2 { font-size: clamp(24px, 4vw, 40px); font-weight: 900; margin-bottom: 12px; }
+.cta-band p  { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 36px; max-width: 480px; margin-left: auto; margin-right: auto; }
+.cta-band .cta-btns { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+.btn-white {
+  background: #fff;
+  color: var(--navy);
+  box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+  font-weight: 800;
+}
+.btn-white:hover { background: #f0f4ff; }
+.btn-white:active { box-shadow: 0 1px 0 rgba(0,0,0,0.2); }
+
+/* ═══════════════════════════════════════════
+   CONTACT
+   ═══════════════════════════════════════════ */
+.contact-section { background: var(--bg2); }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.contact-info h2 { font-size: 28px; font-weight: 900; margin-bottom: 12px; }
+.contact-info p  { color: var(--ink3); margin-bottom: 32px; }
+.contact-items { display: flex; flex-direction: column; gap: 16px; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--bg3);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+}
+.contact-item-icon {
+  width: 44px; height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact-item h4 { font-size: 12px; font-weight: 700; color: var(--ink3); margin-bottom: 2px; }
+.contact-item a, .contact-item p { font-size: 15px; font-weight: 700; color: var(--navy); }
+.contact-item a:hover { color: var(--teal); }
+
+.contact-map {
+  background: linear-gradient(135deg, var(--navy-light), var(--teal-light));
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  text-align: center;
+  padding: 40px;
+}
+.contact-map-icon { font-size: 48px; }
+.contact-map h3 { font-size: 18px; font-weight: 800; color: var(--navy); }
+.contact-map p  { font-size: 14px; color: var(--ink3); max-width: 240px; }
+
+/* ═══════════════════════════════════════════
+   FOOTER
+   ═══════════════════════════════════════════ */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.7);
+  padding: 48px 0 24px;
+}
+.footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+.footer-brand .logo { color: #fff; margin-bottom: 12px; }
+.footer-brand p { font-size: 13px; line-height: 1.6; max-width: 260px; }
+.footer-col h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 16px; }
+.footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-links a { font-size: 14px; color: rgba(255,255,255,0.6); transition: color 150ms; }
+.footer-links a:hover { color: var(--teal); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.footer-bottom p { font-size: 13px; }
+.footer-social { display: flex; gap: 10px; }
+.social-btn {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.7);
+  transition: background 150ms, color 150ms;
+  cursor: pointer;
+}
+.social-btn:hover { background: var(--teal); color: #fff; }
+
+/* ═══════════════════════════════════════════
+   MOBILE MENU
+   ═══════════════════════════════════════════ */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 200;
+  backdrop-filter: blur(4px);
+}
+.mobile-menu.open { display: flex; align-items: flex-end; }
+.mobile-menu-inner {
+  background: var(--bg2);
+  width: 100%;
+  border-radius: 24px 24px 0 0;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mobile-menu-inner a {
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+  display: block;
+}
+.mobile-menu-inner a:hover { background: var(--bg3); }
+.mobile-close {
+  align-self: flex-end;
+  margin-bottom: 8px;
+  background: var(--bg3);
+  border: none;
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  color: var(--ink2);
+}
+
+/* ═══════════════════════════════════════════
+   RESPONSIVE
+   ═══════════════════════════════════════════ */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-card { display: none; }
+  .steps-grid { grid-template-columns: 1fr; gap: 12px; }
+  .step-connector { display: none; }
+  .step-card { display: flex; align-items: flex-start; gap: 16px; text-align: start; padding: 20px; background: var(--bg3); border-radius: 14px; }
+  .step-num { margin: 0; flex-shrink: 0; width:44px; height:44px; font-size:18px; }
+  .step-icon-wrap { display: none; }
+  .step-card h3 { font-size: 16px; margin-bottom: 6px; }
+  .step-card p { font-size: 13px; }
+  .course-card.featured { grid-column: span 1; grid-template-columns: 1fr; }
+  .course-card.featured .course-card-footer { border: none; border-top: 1.5px solid var(--border); }
+  [dir="rtl"] .course-card.featured .course-card-footer { border-left: none; border-top: 1.5px solid var(--border); }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid  { grid-template-columns: 1fr; }
+  .nav-links    { display: none; }
+  .hamburger    { display: block; }
+}
+@media (max-width: 600px) {
+  section { padding: 56px 0; }
+  .hero { padding: 72px 0 56px; }
+  .hero-btns { flex-direction: column; }
+  .hero-stats { gap: 20px; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .price-card.popular { transform: none; }
+  .price-card.popular:hover { transform: translateY(-4px); }
+  .testi-grid { grid-template-columns: 1fr; }
+  .btn-lg { padding: 16px 28px; font-size: 16px; }
+}
+
+/* ═══════════════════════════════════════════
+   ACCESSIBILITY
+   ═══════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav class="navbar" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="wrap">
+    <div class="navbar-inner">
+      <a href="#" class="logo" aria-label="مركز تويك - الصفحة الرئيسية">
+        <div class="logo-icon" aria-hidden="true">T</div>
+        <span>تويك <span style="color:var(--teal)">Institute</span></span>
+      </a>
+      <ul class="nav-links" role="list">
+        <li><a href="#courses">الكورسات</a></li>
+        <li><a href="#test">اختبار المستوى</a></li>
+        <li><a href="#pricing">الأسعار</a></li>
+        <li><a href="#contact">تواصل معنا</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="#test" class="btn btn-primary btn-sm">ابدأ الاختبار</a>
+        <button class="hamburger" aria-label="فتح القائمة" onclick="document.getElementById('mobileMenu').classList.add('open')">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="2" y1="6" x2="20" y2="6"/>
+            <line x1="2" y1="11" x2="20" y2="11"/>
+            <line x1="2" y1="16" x2="20" y2="16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu" onclick="this.classList.remove('open')">
+  <div class="mobile-menu-inner" onclick="event.stopPropagation()">
+    <button class="mobile-close" onclick="document.getElementById('mobileMenu').classList.remove('open')">إغلاق ✕</button>
+    <a href="#courses" onclick="document.getElementById('mobileMenu').classList.remove('open')">الكورسات</a>
+    <a href="#test"    onclick="document.getElementById('mobileMenu').classList.remove('open')">اختبار المستوى</a>
+    <a href="#pricing" onclick="document.getElementById('mobileMenu').classList.remove('open')">الأسعار</a>
+    <a href="#contact" onclick="document.getElementById('mobileMenu').classList.remove('open')">تواصل معنا</a>
+    <a href="tel:07778099907" class="btn btn-navy" style="margin-top:8px;text-align:center">
+      <bdi dir="ltr">07778099907</bdi>
+    </a>
+  </div>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero" aria-label="الصفحة الرئيسية">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <div class="hero-eyebrow" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 1l1.5 4H13l-3.5 2.5 1.3 4L7 9.5 3.2 11.5l1.3-4L1 5h4.5z"/></svg>
+          مركز تويك — ميسان، العراق
+        </div>
+        <h1 class="hero-title">
+          تعلّم الإنجليزية<br>
+          بثقة — ابدأ من<br>
+          <em>مستواك الحالي</em>
+        </h1>
+        <p class="hero-sub">مركز تويك لتطوير اللغات يرافقك في رحلتك من أول حرف حتى اجتياز شهادة TOEIC الدولية بأيدي أفضل المدرسين المتخصصين</p>
+        <div class="hero-btns">
+          <a href="#test" class="btn btn-gold btn-lg">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="9"/><path d="M7 10l2 2 4-4"/></svg>
+            اعرف مستواك مجاناً
+          </a>
+          <a href="#courses" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4);box-shadow:0 4px 0 rgba(255,255,255,0.15)">
+            تصفّح الكورسات
+          </a>
+        </div>
+        <div class="hero-stats" role="list">
+          <div class="hero-stat" role="listitem">
+            <strong id="counter-students">٥٠٠+</strong>
+            <span>طالب مسجّل</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <strong>٦</strong>
+            <span>مستويات AEF</span>
+          </div>
+          <div class="hero-stat" role="listitem">
+            <strong>٪٩٢</strong>
+            <span>نسبة النجاح في TOEIC</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hero Side Card -->
+      <div class="hero-card" aria-hidden="true">
+        <p class="hero-card-title">📚 ابدأ رحلتك اليوم</p>
+        <div class="course-mini">
+          <div class="course-mini-icon" style="background:rgba(29,158,117,0.3)">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M7 8h6M7 12h4"/></svg>
+          </div>
+          <div>
+            <p class="course-mini-title">American English File</p>
+            <p class="course-mini-sub">المستويات ١–٦ | مبتدئ ← متقدم</p>
+          </div>
+        </div>
+        <div class="course-mini">
+          <div class="course-mini-icon" style="background:rgba(14,165,184,0.3)">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#0EA5B8" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l3 3"/></svg>
+          </div>
+          <div>
+            <p class="course-mini-title">تحضير TOEIC</p>
+            <p class="course-mini-sub">شهادة دولية معتمدة</p>
+          </div>
+        </div>
+        <div class="course-mini">
+          <div class="course-mini-icon" style="background:rgba(245,166,35,0.3)">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#F5A623" stroke-width="2" stroke-linecap="round"><path d="M10 3l2 4 5 1-3.5 3.5.8 5L10 14l-4.3 2.5.8-5L3 8l5-1z"/></svg>
+          </div>
+          <div>
+            <p class="course-mini-title">برامج الأطفال</p>
+            <p class="course-mini-sub">من عمر ٦ سنوات | منهج ممتع</p>
+          </div>
+        </div>
+        <div class="course-mini">
+          <div class="course-mini-icon" style="background:rgba(27,58,140,0.3)">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1B3A8C" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="7" r="4"/><path d="M14 10c1.5.5 3 2 3 4v1H1v-1c0-2 1.5-3.5 3-4"/></svg>
+          </div>
+          <div>
+            <p class="course-mini-title">حصص خاصة</p>
+            <p class="course-mini-sub">مع مدرس متخصص | مرونة تامة</p>
+          </div>
+        </div>
+        <div style="margin-top:16px;border-top:1px solid rgba(255,255,255,0.15);padding-top:14px;display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:12px;color:rgba(255,255,255,0.6);">اتصل بنا الآن</span>
+          <a href="tel:07778099907" style="font-size:14px;font-weight:700;color:#fff;direction:ltr;unicode-bidi:isolate">
+            <bdi dir="ltr">07778099907</bdi>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar" role="list" aria-label="مزايا المركز">
+  <div class="wrap">
+    <div class="trust-items">
+      <div class="trust-item" role="listitem">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 1l2 5h5L12 9.5l1.5 5L9 12 5.5 14.5 7 9.5 3 6h5z"/></svg>
+        اختبار مستوى مجاني
+      </div>
+      <div class="trust-item" role="listitem">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="8"/><path d="M5 9l3 3 5-5"/></svg>
+        شهادة TOEIC معتمدة دولياً
+      </div>
+      <div class="trust-item" role="listitem">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="3" width="14" height="12" rx="2"/><path d="M6 7h6M6 11h4"/></svg>
+        مناهج AEF الأصلية
+      </div>
+      <div class="trust-item" role="listitem">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="6" r="4"/><path d="M13 10.5c1.5.6 3 2 3 3.5v1H1v-1c0-1.5 1.5-2.9 3-3.5"/><path d="M13.5 3.5a3 3 0 010 5"/></svg>
+        مدرسون متخصصون
+      </div>
+      <div class="trust-item" role="listitem">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 1v4M9 13v4M1 9h4M13 9h4M3.5 3.5l2.8 2.8M11.7 11.7l2.8 2.8M3.5 14.5l2.8-2.8M11.7 6.3l2.8-2.8"/></svg>
+        دعم مستمر طوال الدراسة
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ HOW IT WORKS ═══ -->
+<section class="steps-section" id="how">
+  <div class="wrap">
+    <div class="steps-header">
+      <div class="section-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 1v5.5H12"/><circle cx="6.5" cy="6.5" r="5.5"/></svg>
+        كيف تبدأ
+      </div>
+      <h2 class="h1">ثلاث خطوات فقط</h2>
+      <p class="body-lg">من أول تسجيل حتى أولى حصصك — العملية سهلة وسريعة</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">١</div>
+        <div class="step-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="16" cy="16" r="13"/>
+            <path d="M11 16l4 4 6-8"/>
+          </svg>
+        </div>
+        <h3>اجرِ اختبار تحديد المستوى</h3>
+        <p>اختبار مجاني من ٢٠ سؤالاً يحدد مستواك الدقيق ويقترح الكورس المناسب لك</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٢</div>
+        <div class="step-icon-wrap" style="background:var(--teal-light);color:var(--teal)">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="5" y="6" width="22" height="18" rx="3"/>
+            <path d="M11 13h10M11 19h6"/>
+          </svg>
+        </div>
+        <h3>اختر كورسك المناسب</h3>
+        <p>من AEF للمبتدئين، TOEIC للمحترفين، برامج الأطفال، وحتى الحصص الخاصة الفردية</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٣</div>
+        <div class="step-icon-wrap" style="background:var(--gold-light);color:var(--gold-deep)">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 4l3 8h9L21 18l3 9-8-5-8 5 3-9-7-6h9z"/>
+          </svg>
+        </div>
+        <h3>ابدأ رحلتك مع أفضل المدرسين</h3>
+        <p>حصص تفاعلية، مواد أصلية، ومتابعة شخصية تضمن تقدمك من حصة لحصة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ COURSES ═══ -->
+<section class="courses-section" id="courses">
+  <div class="wrap">
+    <div class="courses-header">
+      <div>
+        <div class="section-tag">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="1" y="2" width="11" height="9" rx="2"/><path d="M4 6h5M4 8.5h3"/></svg>
+          الكورسات
+        </div>
+        <h2 class="h1" style="margin-top:4px">برامجنا التعليمية</h2>
+      </div>
+      <a href="#contact" class="btn btn-outline btn-sm">استفسر عن الكورسات</a>
+    </div>
+    <div class="courses-grid">
+
+      <!-- Featured: AEF -->
+      <div class="course-card featured">
+        <div class="course-card-top">
+          <div>
+            <div class="course-icon-big" style="background:var(--green-light)">
+              <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="22" height="18" rx="3"/><path d="M8 10h12M8 15h8"/></svg>
+            </div>
+            <h3>American English File (AEF)</h3>
+            <p class="desc">المنهج الأصلي لتعلم الإنجليزية الأمريكية — من الصفر حتى الاحتراف. ٦ مستويات متدرجة تغطي المهارات الأربع: استماع، قراءة، كتابة، محادثة.</p>
+            <div class="levels">
+              <span class="chip chip-green">مبتدئ A1</span>
+              <span class="chip chip-green">مبتدئ A2</span>
+              <span class="chip chip-teal">متوسط B1</span>
+              <span class="chip chip-teal">متوسط B2</span>
+              <span class="chip chip-navy">متقدم C1</span>
+              <span class="chip chip-navy">متقدم C2</span>
+            </div>
+          </div>
+        </div>
+        <div class="course-card-footer">
+          <div class="course-price">
+            <bdi dir="ltr">٢٥,٠٠٠</bdi> <span>دينار / شهر</span>
+          </div>
+          <a href="#test" class="btn btn-primary btn-sm" style="white-space:nowrap">اعرف مستواك</a>
+        </div>
+      </div>
+
+      <!-- TOEIC Prep -->
+      <div class="course-card">
+        <div class="course-card-top">
+          <div class="course-icon-big" style="background:var(--teal-light)">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#0EA5B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="11"/><path d="M9 14l4 4 6-8"/></svg>
+          </div>
+          <h3>تحضير TOEIC</h3>
+          <p class="desc">استعداد مكثف لاختبار TOEIC الدولي — استراتيجيات الإجابة، نماذج أسئلة حقيقية، وجلسات محاكاة للاختبار.</p>
+          <div class="levels">
+            <span class="chip chip-teal">متوسط+</span>
+            <span class="chip chip-navy">شهادة معتمدة</span>
+          </div>
+        </div>
+        <div class="course-card-footer">
+          <div class="course-price">
+            <bdi dir="ltr">٤٥,٠٠٠</bdi> <span>دينار / شهر</span>
+          </div>
+          <a href="#contact" class="btn btn-primary btn-sm">استفسر</a>
+        </div>
+      </div>
+
+      <!-- Kids -->
+      <div class="course-card">
+        <div class="course-card-top">
+          <div class="course-icon-big" style="background:var(--gold-light)">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#D4891A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3l2.5 6.5H22l-5.5 4 2 6.5L14 16l-4.5 4 2-6.5L6 9.5h5.5z"/></svg>
+          </div>
+          <h3>برامج الأطفال</h3>
+          <p class="desc">منهج مصمم خصيصاً للأطفال من عمر ٦ سنوات. أساليب تعلم ممتعة، ألعاب تعليمية، وتأسيس قوي للغة الإنجليزية.</p>
+          <div class="levels">
+            <span class="chip chip-gold">٦–١٢ سنة</span>
+          </div>
+        </div>
+        <div class="course-card-footer">
+          <div class="course-price">
+            <bdi dir="ltr">٢٠,٠٠٠</bdi> <span>دينار / شهر</span>
+          </div>
+          <a href="#contact" class="btn btn-gold btn-sm">استفسر</a>
+        </div>
+      </div>
+
+      <!-- Private -->
+      <div class="course-card">
+        <div class="course-card-top">
+          <div class="course-icon-big" style="background:var(--navy-light)">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="#1B3A8C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="9" r="5"/><path d="M20 13.5a4 4 0 010 7.5"/><path d="M4 24v-1.5C4 19.5 7 17 11 17s7 2.5 7 5.5V24"/></svg>
+          </div>
+          <h3>حصص خاصة</h3>
+          <p class="desc">جلسة فردية مع مدرس متخصص — اخترْ مواعيدك، وحقّق أهدافك بسرعة أكبر بتركيز شخصي كامل عليك.</p>
+          <div class="levels">
+            <span class="chip chip-navy">جميع المستويات</span>
+            <span class="chip chip-teal">مرونة في المواعيد</span>
+          </div>
+        </div>
+        <div class="course-card-footer">
+          <div class="course-price">
+            <bdi dir="ltr">١٥,٠٠٠</bdi> <span>دينار / حصة</span>
+          </div>
+          <a href="tel:07778099907" class="btn btn-navy btn-sm">احجز الآن</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLACEMENT TEST ═══ -->
+<section class="test-section" id="test">
+  <div class="wrap">
+    <div class="test-container">
+      <div class="test-header">
+        <div class="section-tag">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="6.5" cy="6.5" r="5.5"/><path d="M4 6.5l2 2 3-3"/></svg>
+          اختبار مجاني
+        </div>
+        <h2 class="h1" style="color:var(--navy)">اكتشف مستواك بدقة</h2>
+        <p class="body-lg">٢٠ سؤالاً تحدد مستواك الحقيقي وتقترح الكورس المثالي لك</p>
+      </div>
+
+      <div class="test-card" id="testCard">
+        <!-- Progress -->
+        <div class="test-progress">
+          <div class="progress-meta">
+            <span id="progressLabel">السؤال ١ من ٢٠</span>
+            <span id="sectionLabel">مبتدئ</span>
+          </div>
+          <div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="20" aria-valuenow="0" aria-label="تقدم الاختبار">
+            <div class="progress-bar-fill" id="progressFill" style="width:5%"></div>
+          </div>
+        </div>
+
+        <!-- Question Body -->
+        <div class="test-body" id="questionBody">
+          <div class="test-section-label beginner" id="levelLabel">مستوى مبتدئ</div>
+          <p class="question-text" id="questionText">جاري التحميل...</p>
+          <div class="options" id="optionsContainer" role="radiogroup" aria-label="خيارات الإجابة"></div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="test-footer">
+          <span class="test-counter" id="questionCounter">١ / ٢٠</span>
+          <button class="btn btn-primary" id="nextBtn" disabled onclick="nextQuestion()">التالي ←</button>
+        </div>
+
+        <!-- Results (hidden) -->
+        <div class="test-result" id="testResult">
+          <div class="result-badge" id="resultBadge"></div>
+          <h3 class="result-title" id="resultTitle"></h3>
+          <p class="result-sub" id="resultSub"></p>
+          <div class="result-course">
+            <h4>الكورس المقترح لك</h4>
+            <p id="resultCourse"></p>
+          </div>
+          <div class="result-score" style="margin-bottom:20px;font-size:14px;color:var(--ink3)">
+            <strong id="resultScore" style="color:var(--navy);font-size:20px"></strong>
+          </div>
+          <div class="result-btns">
+            <a href="#contact" class="btn btn-navy">سجّل في الكورس الآن</a>
+            <button class="btn btn-outline" onclick="restartTest()">أعد الاختبار</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PRICING ═══ -->
+<section class="pricing-section" id="pricing">
+  <div class="wrap">
+    <div class="pricing-header">
+      <div class="section-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="9" height="9" rx="2"/><path d="M6.5 4.5v4M4.5 6.5h4"/></svg>
+        الأسعار
+      </div>
+      <h2 class="h1">أسعار تناسب الجميع</h2>
+      <p>اشتراكات شهرية بدون تعقيد — ادفع فقط ما تحتاجه</p>
+    </div>
+    <div class="pricing-grid">
+
+      <!-- Free -->
+      <div class="price-card">
+        <div class="price-card-head">
+          <div class="plan-name">الخطة المجانية</div>
+          <div class="plan-name-en">Free</div>
+          <div class="plan-price">
+            <span class="plan-amount">٠</span><br>
+            <span class="plan-period">مجاناً دائماً</span>
+          </div>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            اختبار تحديد المستوى
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            استشارة مجانية مع مدرس
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            تقرير تفصيلي عن مستواك
+          </li>
+          <li class="no">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 11l6-6M11 11L5 5"/></svg>
+            حصص دراسية
+          </li>
+          <li class="no">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 11l6-6M11 11L5 5"/></svg>
+            مواد دراسية
+          </li>
+        </ul>
+        <div class="price-card-foot">
+          <a href="#test" class="btn btn-outline" style="width:100%;text-align:center">ابدأ الاختبار</a>
+        </div>
+      </div>
+
+      <!-- Basic -->
+      <div class="price-card popular">
+        <div class="price-card-head">
+          <div class="popular-badge">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5.5 1l1.2 3.3H10L7.3 6.5l1 3L5.5 8 3.2 9.5l1-3L1.5 4.3h3.3z"/></svg>
+            الأكثر طلباً
+          </div>
+          <div class="plan-name">الخطة الأساسية</div>
+          <div class="plan-name-en">Basic</div>
+          <div class="plan-price">
+            <span class="plan-currency">IQD</span><span class="plan-amount"><bdi dir="ltr">٢٥,٠٠٠</bdi></span><br>
+            <span class="plan-period">/ شهر — أو <bdi dir="ltr">٢٢٠,٠٠٠</bdi> دينار سنوياً</span>
+          </div>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            كل مميزات الخطة المجانية
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            حصص AEF المستوى المناسب
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            الكتاب الدراسي الأصلي
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            مجموعة دراسية (٥–١٠ طلاب)
+          </li>
+          <li class="no">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 11l6-6M11 11L5 5"/></svg>
+            تحضير TOEIC
+          </li>
+        </ul>
+        <div class="price-card-foot">
+          <a href="#contact" class="btn btn-navy" style="width:100%;text-align:center">اشترك الآن</a>
+        </div>
+      </div>
+
+      <!-- Pro -->
+      <div class="price-card">
+        <div class="price-card-head">
+          <div class="plan-name">الخطة الاحترافية</div>
+          <div class="plan-name-en">Pro</div>
+          <div class="plan-price">
+            <span class="plan-currency">IQD</span><span class="plan-amount"><bdi dir="ltr">٤٥,٠٠٠</bdi></span><br>
+            <span class="plan-period">/ شهر — أو <bdi dir="ltr">٣٠٠,٠٠٠</bdi> دينار سنوياً</span>
+          </div>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            كل مميزات الخطة الأساسية
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            جميع مستويات AEF
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            تحضير TOEIC كامل
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            نماذج اختبار TOEIC حقيقية
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            متابعة شخصية مكثفة
+          </li>
+        </ul>
+        <div class="price-card-foot">
+          <a href="#contact" class="btn btn-primary" style="width:100%;text-align:center">اشترك الآن</a>
+        </div>
+      </div>
+
+      <!-- Private -->
+      <div class="price-card">
+        <div class="price-card-head">
+          <div class="plan-name">حصة خاصة</div>
+          <div class="plan-name-en">Private Session</div>
+          <div class="plan-price">
+            <span class="plan-currency">IQD</span><span class="plan-amount"><bdi dir="ltr">١٥,٠٠٠</bdi></span><br>
+            <span class="plan-period">/ حصة واحدة | ٦٠ دقيقة</span>
+          </div>
+        </div>
+        <hr class="plan-divider">
+        <ul class="plan-features">
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            مدرس خاص متخصص
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            أي موعد يناسبك
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            تركيز على نقاط ضعفك
+          </li>
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M5 8l2.5 2.5 4-4"/></svg>
+            لا اشتراك شهري مطلوب
+          </li>
+        </ul>
+        <div class="price-card-foot">
+          <a href="tel:07778099907" class="btn btn-gold" style="width:100%;text-align:center">احجز حصة</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<section class="testi-section" id="testimonials">
+  <div class="wrap">
+    <div class="testi-header">
+      <div class="section-tag">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11.5 1.5l-3 10L6 7 1.5 5z"/></svg>
+        شهادات الطلاب
+      </div>
+      <h2 class="h1">ماذا قال طلابنا؟</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars" aria-label="٥ نجوم">
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+        </div>
+        <p class="testi-text">"دخلت المركز ما أعرف أكتب جملة واحدة بالإنجليزي. بعد ٨ أشهر مع AEF، اجتزت اختبار TOEIC بدرجة ٧٣٠. الأسلوب التدريسي في مركز تويك ما شبيه."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--navy-light);color:var(--navy)">أ</div>
+          <div>
+            <p class="testi-name">أحمد الموسوي</p>
+            <p class="testi-role">خريج TOEIC — ميسان</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars" aria-label="٥ نجوم">
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+        </div>
+        <p class="testi-text">"سجّلت ابنتي عمرها ٧ سنوات في برنامج الأطفال. المفاجأة أنها بعد شهرين بدأت تتكلم جمل إنجليزية في البيت. أسلوبهم في التدريس ممتع جداً للأطفال."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--gold-light);color:var(--gold-deep)">س</div>
+          <div>
+            <p class="testi-name">سارة العبودي</p>
+            <p class="testi-role">والدة طالبة — برنامج الأطفال</p>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars" aria-label="٥ نجوم">
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+          <span class="testi-star" aria-hidden="true">★</span>
+        </div>
+        <p class="testi-text">"أخذت حصصاً خاصة لتحضير مقابلة عمل باللغة الإنجليزية. المدرس ركّز على نقاط ضعفي بالضبط، والمقابلة كانت ناجحة. أنصح الكل بمركز تويك."</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:var(--teal-light);color:var(--teal-deep)">م</div>
+          <div>
+            <p class="testi-name">محمد الزبيدي</p>
+            <p class="testi-role">مهندس — حصص خاصة</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BAND ═══ -->
+<section class="cta-band">
+  <div class="wrap">
+    <h2>جاهز تبدأ رحلتك مع الإنجليزية؟</h2>
+    <p>اجرِ اختبار المستوى المجاني الآن واعرف من أين تبدأ — بدون أي التزام</p>
+    <div class="cta-btns">
+      <a href="#test" class="btn btn-white btn-lg">ابدأ الاختبار المجاني</a>
+      <a href="tel:07778099907" class="btn btn-outline btn-lg" style="color:#fff;border-color:rgba(255,255,255,0.4);box-shadow:0 4px 0 rgba(255,255,255,0.15)">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M17 12.9c0 .4-.1.8-.2 1.1-.2.3-.4.6-.7.9-.5.5-1 .7-1.6.8-.6 0-1.2-.1-1.8-.4-1.9-.8-3.7-1.9-5.3-3.4-1.5-1.6-2.7-3.4-3.4-5.3-.3-.6-.4-1.2-.4-1.8 0-.5.3-1.1.8-1.6.4-.4.8-.6 1.3-.6.2 0 .4 0 .5.1.2.1.4.2.5.5L8 5.5c.2.3.3.5.3.8 0 .2-.1.4-.2.6-.1.2-.3.4-.4.6l-.1.1c.6 1.1 1.5 2 2.5 2.7l.2-.2c.2-.2.4-.3.6-.4.2-.1.4-.2.6-.2.2 0 .5.1.7.3l1.8 1.7c.3.1.4.3.4.5z"/></svg>
+        <bdi dir="ltr">07778099907</bdi>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<section class="contact-section" id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="section-tag">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11.5 6.5c0 3.3-5 6-5 6s-5-2.7-5-6a5 5 0 0110 0z"/><circle cx="6.5" cy="6.5" r="1.5"/></svg>
+          تواصل معنا
+        </div>
+        <h2 style="margin-top:8px">نحن هنا لمساعدتك</h2>
+        <p class="body-lg" style="color:var(--ink3);margin-bottom:32px">لديك سؤال عن كورس معين؟ تريد معرفة المزيد عن البرامج؟ تواصل معنا بأي طريقة تناسبك.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="contact-item-icon" style="background:var(--teal-light)">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#0EA5B8" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M21 16.9c0 .4-.1.8-.2 1.1-.2.3-.4.6-.7.9-.5.5-1 .7-1.6.8-.6 0-1.2-.1-1.8-.4-1.9-.8-3.7-1.9-5.3-3.4-1.5-1.6-2.7-3.4-3.4-5.3-.3-.6-.4-1.2-.4-1.8 0-.5.3-1.1.8-1.6.4-.4.8-.6 1.3-.6.2 0 .4 0 .5.1.2.1.4.2.5.5L12 9.5c.2.3.3.5.3.8 0 .2-.1.4-.2.6-.1.2-.3.4-.4.6l-.1.1c.6 1.1 1.5 2 2.5 2.7l.2-.2c.2-.2.4-.3.6-.4.2-.1.4-.2.6-.2.2 0 .5.1.7.3l1.8 1.7c.3.1.4.3.4.5z"/></svg>
+            </div>
+            <div>
+              <h4>رقم الهاتف</h4>
+              <a href="tel:07778099907"><bdi dir="ltr">07778099907</bdi></a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" style="background:var(--gold-light)">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#D4891A" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="18" height="18" rx="5"/><circle cx="11" cy="11" r="4"/><circle cx="16.5" cy="5.5" r=".8" fill="#D4891A" stroke="none"/></svg>
+            </div>
+            <div>
+              <h4>إنستغرام</h4>
+              <a href="https://instagram.com/toeic.iq" target="_blank" rel="noopener noreferrer">@toeic.iq</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" style="background:var(--navy-light)">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1B3A8C" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="9"/><path d="M2 11h18M11 2a14 14 0 010 18M11 2a14 14 0 000 18"/></svg>
+            </div>
+            <div>
+              <h4>الموقع الإلكتروني</h4>
+              <a href="https://toeic.iq" target="_blank" rel="noopener noreferrer">toeic.iq</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-item-icon" style="background:var(--green-light)">
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#1D9E75" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M11 2C7.1 2 4 5.1 4 9c0 5.2 7 11 7 11s7-5.8 7-11c0-3.9-3.1-7-7-7z"/><circle cx="11" cy="9" r="2.5"/></svg>
+            </div>
+            <div>
+              <h4>الموقع</h4>
+              <p>ميسان، العراق</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-map" role="img" aria-label="موقع مركز تويك في ميسان، العراق">
+        <div class="contact-map-icon" aria-hidden="true">
+          <svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#1B3A8C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6C22.6 6 15 13.6 15 23c0 13 17 35 17 35s17-22 17-35C49 13.6 41.4 6 32 6z"/><circle cx="32" cy="23" r="6"/></svg>
+        </div>
+        <h3>مركز تويك لتطوير اللغات</h3>
+        <p>ميسان، العراق</p>
+        <a href="https://www.instagram.com/toeic.iq" target="_blank" rel="noopener noreferrer" class="btn btn-navy btn-sm" style="margin-top:12px">
+          تابعنا على إنستغرام
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="color:#fff;margin-bottom:12px">
+          <div class="logo-icon">T</div>
+          <span>تويك <span style="color:var(--teal)">Institute</span></span>
+        </div>
+        <p>مركز تويك لتطوير اللغات — نرافقك في رحلة تعلم الإنجليزية من مستوى المبتدئ حتى الحصول على شهادة TOEIC الدولية.</p>
+      </div>
+      <div class="footer-col">
+        <h4>الكورسات</h4>
+        <ul class="footer-links">
+          <li><a href="#courses">American English File</a></li>
+          <li><a href="#courses">تحضير TOEIC</a></li>
+          <li><a href="#courses">برامج الأطفال</a></li>
+          <li><a href="#courses">حصص خاصة</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>روابط</h4>
+        <ul class="footer-links">
+          <li><a href="#test">اختبار المستوى</a></li>
+          <li><a href="#pricing">الأسعار</a></li>
+          <li><a href="#contact">تواصل معنا</a></li>
+          <li><a href="https://instagram.com/toeic.iq" target="_blank" rel="noopener noreferrer">إنستغرام @toeic.iq</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <script>document.write(new Date().getFullYear())</script> مركز تويك لتطوير اللغات. جميع الحقوق محفوظة.</p>
+      <div class="footer-social">
+        <a href="https://instagram.com/toeic.iq" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="إنستغرام">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="2" width="14" height="14" rx="4"/><circle cx="9" cy="9" r="3.5"/><circle cx="13" cy="5" r=".8" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a href="tel:07778099907" class="social-btn" aria-label="اتصل بنا">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M17 13.5c0 .3-.1.6-.2.9-.2.3-.4.5-.7.7-.4.4-.8.6-1.3.6-.5 0-1-.1-1.5-.3-1.6-.7-3-1.6-4.3-2.8-1.2-1.3-2.1-2.7-2.8-4.3-.2-.5-.3-1-.3-1.5 0-.5.2-.9.6-1.3.2-.3.5-.5.7-.7.2-.1.4-.2.7-.2.1 0 .3 0 .4.1.2.1.3.2.4.4L9.5 7c.1.3.2.5.2.7 0 .2-.1.4-.2.5L9 8.8c.5.9 1.2 1.7 2 2.2l.6-.5c.2-.1.3-.2.5-.2.2 0 .4.1.6.2l1.5 1.4c.2.1.3.3.3.5z"/></svg>
+        </a>
+        <a href="https://toeic.iq" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="الموقع الإلكتروني">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.5"/><path d="M1.5 9h15M9 1.5A11 11 0 019 16.5M9 1.5A11 11 0 009 16.5"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════
+     PLACEMENT TEST — JavaScript
+     ═══════════════════════════════════════════ -->
+<script>
+const QUESTIONS = [
+  // ── BEGINNER (Q1–7) ──
+  { section:'beginner', label:'مستوى مبتدئ', en:true,
+    q:'Complete the sentence: "She ___ a student."',
+    opts:['am','is','are','be'], ans:1 },
+  { section:'beginner', label:'مستوى مبتدئ', en:true,
+    q:'Which word means the opposite of "big"?',
+    opts:['large','small','tall','old'], ans:1 },
+  { section:'beginner', label:'مستوى مبتدئ', en:true,
+    q:'Choose the correct word: "I ___ to school every day."',
+    opts:['go','goes','going','gone'], ans:0 },
+  { section:'beginner', label:'مستوى مبتدئ', en:false,
+    q:'ما معنى كلمة "beautiful" بالعربي؟',
+    opts:['كبير','جميل','سريع','قديم'], ans:1 },
+  { section:'beginner', label:'مستوى مبتدئ', en:true,
+    q:'What time is it? "It is ___ o\'clock."',
+    opts:['two','second','twice','twos'], ans:0 },
+  { section:'beginner', label:'مستوى مبتدئ', en:true,
+    q:'"They ___ football yesterday."',
+    opts:['play','plays','played','playing'], ans:2 },
+  { section:'beginner', label:'مستوى مبتدئ', en:false,
+    q:'كيف تقول "أنا جائع" بالإنجليزي؟',
+    opts:['I am tired','I am hungry','I am happy','I am cold'], ans:1 },
+
+  // ── INTERMEDIATE (Q8–14) ──
+  { section:'intermediate', label:'مستوى متوسط', en:true,
+    q:'Choose the correct sentence:',
+    opts:['She has went to Paris.','She went to Paris.','She have gone to Paris.','She go to Paris yesterday.'], ans:1 },
+  { section:'intermediate', label:'مستوى متوسط', en:true,
+    q:'"If I had more time, I ___ study more languages."',
+    opts:['will','would','can','shall'], ans:1 },
+  { section:'intermediate', label:'مستوى متوسط', en:true,
+    q:'The report ___ by the manager before the meeting.',
+    opts:['was reviewed','reviewed','has review','is reviewing'], ans:0 },
+  { section:'intermediate', label:'مستوى متوسط', en:true,
+    q:'Choose the word closest in meaning to "exhausted":',
+    opts:['energetic','delighted','tired','nervous'], ans:2 },
+  { section:'intermediate', label:'مستوى متوسط', en:true,
+    q:'"Despite ___ tired, she finished the project."',
+    opts:['be','being','been','was'], ans:1 },
+  { section:'intermediate', label:'مستوى متوسط', en:false,
+    q:'ما الفرق بين "affect" و "effect"؟',
+    opts:['affect فعل، effect اسم','affect اسم، effect فعل','كلاهما فعل','كلاهما اسم'], ans:0 },
+  { section:'intermediate', label:'مستوى متوسط', en:true,
+    q:'"Not only ___ she arrive late, but she also forgot the report."',
+    opts:['did','does','had','was'], ans:0 },
+
+  // ── ADVANCED (Q15–20) ──
+  { section:'advanced', label:'مستوى متقدم', en:true,
+    q:'The new policy had far-reaching ___ for the entire industry.',
+    opts:['implications','indications','complications','replications'], ans:0 },
+  { section:'advanced', label:'مستوى متقدم', en:true,
+    q:'In TOEIC context: "The merger was ___ pending regulatory approval."',
+    opts:['contingent','obsequious','perspicacious','tenacious'], ans:0 },
+  { section:'advanced', label:'مستوى متقدم', en:true,
+    q:'Choose the most formal phrasing for a business email:',
+    opts:[
+      'I want to talk about the issue.',
+      'I would like to address the matter at your earliest convenience.',
+      'Can we chat about this?',
+      'Let\'s discuss the problem soon.'], ans:1 },
+  { section:'advanced', label:'مستوى متقدم', en:true,
+    q:'"Scarcely had the announcement been made ___ the stock price fell."',
+    opts:['than','when','before','after'], ans:1 },
+  { section:'advanced', label:'مستوى متقدم', en:true,
+    q:'Which sentence uses "whom" correctly?',
+    opts:[
+      'Whom is calling?',
+      'The candidate whom we interviewed was excellent.',
+      'Whom did go to the conference?',
+      'I know whom is responsible.'], ans:1 },
+  { section:'advanced', label:'مستوى متقدم', en:true,
+    q:'The proposal, along with several amendments, ___ rejected by the board.',
+    opts:['were','was','has been all','have'], ans:1 },
+];
+
+const LETTERS = ['A','B','C','D'];
+let current = 0, score = 0, answered = false;
+
+function renderQuestion() {
+  const q = QUESTIONS[current];
+  const pct = Math.round((current / QUESTIONS.length) * 100) + 5;
+
+  // Progress
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('progressLabel').textContent = `السؤال ${toArabicNum(current + 1)} من ${toArabicNum(QUESTIONS.length)}`;
+  document.getElementById('sectionLabel').textContent = q.label;
+  document.getElementById('questionCounter').textContent = `${toArabicNum(current + 1)} / ${toArabicNum(QUESTIONS.length)}`;
+
+  // Section label styling
+  const lbl = document.getElementById('levelLabel');
+  lbl.textContent = q.label;
+  lbl.className = 'test-section-label ' + q.section;
+
+  // Question
+  const qText = document.getElementById('questionText');
+  qText.textContent = q.q;
+  qText.dir = q.en ? 'ltr' : 'rtl';
+  qText.style.textAlign = q.en ? 'left' : 'right';
+
+  // Options
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.dir = q.en ? 'ltr' : 'rtl';
+    btn.setAttribute('role', 'radio');
+    btn.setAttribute('aria-checked', 'false');
+    btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    btn.addEventListener('click', () => selectOption(i, btn));
+    container.appendChild(btn);
+  });
+
+  // Next button
+  const nextBtn = document.getElementById('nextBtn');
+  nextBtn.disabled = true;
+  nextBtn.textContent = current === QUESTIONS.length - 1 ? 'عرض النتيجة' : 'التالي ←';
+  answered = false;
+}
+
+function selectOption(idx, el) {
+  if (answered) return;
+  answered = true;
+
+  const q = QUESTIONS[current];
+  const opts = document.querySelectorAll('.option');
+
+  opts.forEach(o => o.setAttribute('aria-checked', 'false'));
+  el.setAttribute('aria-checked', 'true');
+  el.classList.add('selected');
+
+  if (idx === q.ans) {
+    score++;
+    el.classList.add('correct');
+    el.classList.remove('selected');
+  } else {
+    el.classList.add('wrong');
+    el.classList.remove('selected');
+    opts[q.ans].classList.add('correct');
+  }
+
+  opts.forEach(o => { if (o !== el) o.disabled = true; });
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function nextQuestion() {
+  if (!answered) return;
+  current++;
+  if (current >= QUESTIONS.length) {
+    showResult();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResult() {
+  document.getElementById('questionBody').style.display = 'none';
+  document.getElementById('testFooter') && (document.getElementById('testFooter').style.display = 'none');
+  document.querySelector('.test-footer').style.display = 'none';
+  document.querySelector('.test-progress').style.display = 'none';
+
+  const result = document.getElementById('testResult');
+  result.style.display = 'block';
+
+  let level, levelAr, course, emoji;
+  if (score <= 7) {
+    level = 'beginner'; levelAr = 'مبتدئ'; emoji = '🌱';
+    course = 'American English File — المستوى ١ (Beginner A1)';
+  } else if (score <= 13) {
+    level = 'intermediate'; levelAr = 'متوسط'; emoji = '📘';
+    course = 'American English File — المستوى ٣ (Intermediate B1)';
+  } else {
+    level = 'advanced'; levelAr = 'متقدم'; emoji = '🏆';
+    course = 'TOEIC Preparation Program — تحضير الشهادة الدولية';
+  }
+
+  document.getElementById('resultBadge').textContent = emoji;
+  document.getElementById('resultBadge').className = 'result-badge ' + level;
+  document.getElementById('resultTitle').textContent = `مستواك: ${levelAr}`;
+  document.getElementById('resultSub').textContent = 'أجبت بشكل صحيح على ' + toArabicNum(score) + ' من أصل ' + toArabicNum(QUESTIONS.length) + ' سؤال';
+  document.getElementById('resultCourse').textContent = course;
+  document.getElementById('resultScore').textContent = toArabicNum(score) + ' / ' + toArabicNum(QUESTIONS.length) + ' (' + Math.round(score/QUESTIONS.length*100) + '%)';
+}
+
+function restartTest() {
+  current = 0; score = 0; answered = false;
+  document.getElementById('testResult').style.display = 'none';
+  document.getElementById('questionBody').style.display = 'block';
+  document.querySelector('.test-footer').style.display = 'flex';
+  document.querySelector('.test-progress').style.display = 'block';
+  renderQuestion();
+}
+
+function toArabicNum(n) {
+  return n.toString().replace(/[0-9]/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+}
+
+// Init
+renderQuestion();
+</script>
+
+</body>
+</html>
